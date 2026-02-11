@@ -18,8 +18,19 @@ public class CustomExceptionHandler {
         apiError.setCode(HttpStatus.NOT_FOUND.value());
         apiError.setTimestamp(java.time.LocalDateTime.now());
 
-        
+
         return new ResponseEntity<>(apiError, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(RuntimeException.class)
+
+    public ResponseEntity<ApiError> HandleRuntimeException(RuntimeException ex) {
+        ApiError apiError = new ApiError();
+        apiError.setMessage(ex.getMessage());
+        apiError.setCode(HttpStatus.INTERNAL_SERVER_ERROR.value());
+        apiError.setTimestamp(java.time.LocalDateTime.now());
+
+        return new ResponseEntity<>(apiError, HttpStatus.INTERNAL_SERVER_ERROR);
     }
      
 }
