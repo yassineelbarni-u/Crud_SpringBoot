@@ -13,7 +13,6 @@ public class Person {
     private String city;
     private String phoneNumber;
 
-
     public Long getId() {
         return id;
     }

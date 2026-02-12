@@ -49,11 +49,16 @@ public class PersonController {
 
     @PostMapping
     public ResponseEntity<Person> createPerson(@RequestBody Person person) {
-
+        
         Person savedPerson = personRepository.save(person);
-        return new ResponseEntity<>(savedPerson, HttpStatus.CREATED);
+        if(savedPerson.getName().length() > 2){
+            return new ResponseEntity<>(savedPerson, HttpStatus.CREATED);
+        }else{
+            throw new IllegalArgumentException("Name soo short");
+        }
     }
-    
+
+
     @PutMapping("/{id}")
     public ResponseEntity <Person> updatePerson(@PathVariable Long id , @RequestBody Person person){
         Optional <Person> personOptional = personRepository.findById(id);
